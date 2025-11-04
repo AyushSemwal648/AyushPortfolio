@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Roboto_Mono, Poppins } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/Providers";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
 const robotoMono = Roboto_Mono({
   variable: "--font-roboto-mono",
@@ -33,9 +31,7 @@ export default function RootLayout({
         className={`${robotoMono.variable} ${poppins.variable} antialiased`}
       >
         <Providers>
-          <Navbar />
           {children}
-          <Footer />
         </Providers>
       </body>
     </html>

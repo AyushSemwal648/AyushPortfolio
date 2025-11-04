@@ -14,17 +14,17 @@ const ToggleMenu = ({ onClose }: any) => {
     <div>
       <div
         className={`${
-          theme === "dark" ? "bg-[#1c1e20]" : "bg-white"
+          theme === "dark" ? "bg-primary" : "bg-black"
         } fixed z-50 p-6 flex flex-col justify-between h-full w-full sm:max-w-[500px] right-0 `}
       >
-        <div>
-          <button onClick={onClose} className="text-white text-3xl self-end">
+        <div className={`${theme === 'dark' ? "text-white" : "text-white"}`}>
+          <button onClick={onClose} className={`${theme === 'dark' ? "text-white" : "text-white"} text-3xl self-end`}>
             ×
           </button>
           <h4 className="mt-6 text-gray-400 text-[14px] font-bold roboto-mono">PHONE:</h4>
           <h3 className="text-xl font-poppins font-semibold">+91 7906751854</h3>
 
-          <h4 className="mt-6 text-gray-400">Email:</h4>
+          <h4 className={`${theme === 'dark' ? "" : ""} mt-6 text-gray-400`}>Email:</h4>
           <h3>
             <a href="mailto:Ayushsemwal648@gmail.com" className="underline">
               Ayushsemwal648@gmail.com
@@ -58,7 +58,7 @@ const ToggleMenu = ({ onClose }: any) => {
               //   theme === "light" ? "dark" : "light"
               // } mode`}
               className={`${
-                theme === "dark" ? "text-white" : "text-black"
+                theme === "dark" ? "text-white" : "text-white"
               } cursor-pointer relative z-50`}
             >
               {theme === "dark" ? "Light Mode" : "Dark Mode"}
@@ -67,7 +67,7 @@ const ToggleMenu = ({ onClose }: any) => {
         </div>
 
         <footer className="text-gray-500 text-sm">
-          &copy; 2024 Ayush Semwal
+          &copy; 2025 Ayush Semwal
         </footer>
       </div>
     </div>

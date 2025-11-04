@@ -1,15 +1,18 @@
+@import "tailwindcss/preflight";
+@import "tailwindcss/utilities";
 @import "tailwindcss";
-
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-primary: #1c1e20;
+}
+
+@theme inline {
+  --color-primary: #1c1e20;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,7 +27,6 @@ body {
   color: var(--foreground);
 }
 
-
 :root {
   --font-poppins: "Poppins", sans-serif;
   --font-roboto-mono: "Roboto Mono", monospace;
@@ -38,7 +40,6 @@ body {
   font-family: var(--font-roboto-mono);
 }
 
-
 @layer components {
   .bg-lines {
     position: fixed;
@@ -50,8 +51,10 @@ body {
   }
 
   .bg-line {
-    @apply absolute top-0 left-0 h-full ;
     position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
   }
 
   .bg-line::before {
@@ -74,4 +77,58 @@ body {
     transform: translateY(100vh);
     opacity: 0;
   }
+}
+
+@layer components {
+  .before-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    opacity: 0.7;
+    background-color: white;
+    width: 5px;
+    height: 5px;
+    border: 1px dashed white;
+    border-radius: 9999px;
+    transition: all 0.2s ease-out;
+    transform: translate(-50%, -50%);
+    content: "";
+  }
+
+  .nav-link:hover .before-dot,
+  .nav-link.active .before-dot {
+    opacity: 1;
+  }
+
+  .nav-link.active .before-dot {
+    background-color: transparent;
+    width: 30px;
+    height: 30px;
+    border: 1px dashed white;
+    animation: rotate-spin 2s linear infinite;
+  }
+}
+
+@keyframes rotate-spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@layer utilities {
+  .animate-rotate-spin {
+    animation: rotate-spin 10s linear infinite;
+  }
+}
+
+
+.roboto-mono {
+  font-family: var(--font-roboto-mono);
+}
+
+.poppins {
+  font-family: var(--font-poppins);
 }

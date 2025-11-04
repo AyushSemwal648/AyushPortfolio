@@ -8,7 +8,7 @@ const BgLine = () => {
   const { theme } = dataContext;
   console.log("Current theme in BgLine:", theme);
   return (
-    <div className="bg-lines fixed top-0 left-0 w-full h-full z-10">
+    <div className="bg-lines fixed top-0 left-0 w-full h-screen z-10">
       <div
         className={`${
           theme === "dark"
@@ -38,7 +38,7 @@ const BgLine = () => {
         } bg-line w-[80%] before:animate-bgLine before:[animation-delay:6s] border-r `}
       />
     </div>
-  );
-};
+  )
+}
 
 export default BgLine;
